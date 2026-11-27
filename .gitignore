@@ -1,0 +1,20 @@
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Fichiers de configuration locaux
+.env
+.env.*
+
+# Fichiers système macOS
+.DS_Store
+
+# Configuration locale de VS Code
+.vscode/
