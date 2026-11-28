@@ -1,0 +1,393 @@
+{
+  "trained_at": "2026-11-28T15:26:17",
+  "data_start": "2013-07-05",
+  "data_end": "2026-11-27",
+  "horizon": 20,
+  "crash_threshold": 0.15,
+  "holdout_start": "2024-01-01",
+  "selected": {
+    "model": "logistic",
+    "model_label": "Régression logistique",
+    "set": "A",
+    "set_label": "A : marché local + monde",
+    "key": "logistic_A",
+    "features": [
+      "mkt_ret_5",
+      "mkt_ret_20",
+      "mkt_vol_20",
+      "mkt_vol_ratio",
+      "mkt_drawdown_120",
+      "vix_level",
+      "vix_chg_5",
+      "tnx_chg_20",
+      "eem_ret_20"
+    ]
+  },
+  "threshold": 0.07732834859470367,
+  "evaluation": {
+    "development": {
+      "days": 1681,
+      "positive_days": 256,
+      "base_rate": 0.1522903033908388,
+      "pr_auc": 0.1514829205949118,
+      "roc_auc": 0.521875,
+      "brier": 0.1408220174167633,
+      "episodes": 15,
+      "detected": 10,
+      "recall_episodes": 0.6666666666666666,
+      "median_lead": 20.0,
+      "false_alarms": 25,
+      "false_alarms_per_year": 3.747769185008923,
+      "precision_days": 0.18058455114822547,
+      "alert_share": 0.5698988697204045,
+      "table": [
+        {
+          "debut": "2018-01-31",
+          "creux": "2018-02-09",
+          "baisse": -0.1578063717545709,
+          "detecte": false,
+          "avance_seances": null
+        },
+        {
+          "debut": "2018-04-11",
+          "creux": "2018-08-30",
+          "baisse": -0.5764813105694353,
+          "detecte": true,
+          "avance_seances": 15
+        },
+        {
+          "debut": "2019-02-05",
+          "creux": "2019-04-26",
+          "baisse": -0.3595435707536311,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2019-07-16",
+          "creux": "2019-09-03",
+          "baisse": -0.6195741477178648,
+          "detecte": true,
+          "avance_seances": 2
+        },
+        {
+          "debut": "2019-12-26",
+          "creux": "2020-01-27",
+          "baisse": -0.18321526057268178,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2020-02-07",
+          "creux": "2020-03-18",
+          "baisse": -0.5074629819832899,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2020-06-08",
+          "creux": "2020-06-18",
+          "baisse": -0.1808129239469729,
+          "detecte": false,
+          "avance_seances": null
+        },
+        {
+          "debut": "2020-08-04",
+          "creux": "2020-09-23",
+          "baisse": -0.3629620940542352,
+          "detecte": false,
+          "avance_seances": null
+        },
+        {
+          "debut": "2020-12-18",
+          "creux": "2021-01-29",
+          "baisse": -0.18045792842605002,
+          "detecte": false,
+          "avance_seances": null
+        },
+        {
+          "debut": "2021-02-17",
+          "creux": "2021-03-08",
+          "baisse": -0.15727867154742747,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2021-11-09",
+          "creux": "2021-11-29",
+          "baisse": -0.17950173420156157,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2022-04-04",
+          "creux": "2022-07-05",
+          "baisse": -0.3175909038091388,
+          "detecte": true,
+          "avance_seances": 19
+        },
+        {
+          "debut": "2022-09-14",
+          "creux": "2022-10-14",
+          "baisse": -0.16506034543507575,
+          "detecte": false,
+          "avance_seances": null
+        },
+        {
+          "debut": "2023-02-16",
+          "creux": "2023-03-15",
+          "baisse": -0.23900304270565143,
+          "detecte": true,
+          "avance_seances": 9
+        },
+        {
+          "debut": "2023-08-29",
+          "creux": "2023-10-03",
+          "baisse": -0.23120929962322356,
+          "detecte": true,
+          "avance_seances": 20
+        }
+      ],
+      "volatility_pr_auc": 0.1367773557505192
+    },
+    "final": {
+      "days": 670,
+      "positive_days": 86,
+      "base_rate": 0.12835820895522387,
+      "pr_auc": 0.12940058439098379,
+      "roc_auc": 0.529308697037273,
+      "brier": 0.11417749282428218,
+      "episodes": 7,
+      "detected": 7,
+      "recall_episodes": 1.0,
+      "median_lead": 20.0,
+      "false_alarms": 6,
+      "false_alarms_per_year": 2.256716417910448,
+      "precision_days": 0.1422924901185771,
+      "alert_share": 0.755223880597015,
+      "table": [
+        {
+          "debut": "2024-05-20",
+          "creux": "2024-07-01",
+          "baisse": -0.18301017285725796,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2025-01-14",
+          "creux": "2025-04-08",
+          "baisse": -0.36161144704108694,
+          "detecte": true,
+          "avance_seances": 5
+        },
+        {
+          "debut": "2025-05-19",
+          "creux": "2025-07-01",
+          "baisse": -0.19474798628114454,
+          "detecte": true,
+          "avance_seances": 19
+        },
+        {
+          "debut": "2025-08-07",
+          "creux": "2025-09-19",
+          "baisse": -0.40259788857924006,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2026-01-29",
+          "creux": "2026-03-03",
+          "baisse": -0.19136344447169207,
+          "detecte": true,
+          "avance_seances": 20
+        },
+        {
+          "debut": "2026-07-22",
+          "creux": "2026-08-20",
+          "baisse": -0.16076997821574524,
+          "detecte": true,
+          "avance_seances": 18
+        },
+        {
+          "debut": "2026-10-06",
+          "creux": "2026-11-20",
+          "baisse": -0.28532106440599925,
+          "detecte": true,
+          "avance_seances": 20
+        }
+      ],
+      "volatility_pr_auc": 0.07894546192303277
+    }
+  },
+  "comparison": {
+    "development": {
+      "pr_auc_a": 0.1514829205949118,
+      "pr_auc_b": 0.12711177080958763,
+      "difference": -0.024371149785324175,
+      "interval_90": [
+        -0.06280543899003702,
+        0.021024256073782936
+      ]
+    },
+    "final": {
+      "pr_auc_a": 0.12940058439098379,
+      "pr_auc_b": 0.14678842972295544,
+      "difference": 0.017387845331971657,
+      "interval_90": [
+        -0.022676590248656574,
+        0.037840195618451124
+      ]
+    }
+  },
+  "by_regime": [
+    {
+      "periode": "Change libre 2015-2019",
+      "jours": 651,
+      "jours_positifs": 130,
+      "pr_auc_A": 0.2410968956465564,
+      "pr_auc_B": 0.15224199559049523
+    },
+    {
+      "periode": "Contrôles 2019-2025",
+      "jours": 1341,
+      "jours_positifs": 156,
+      "pr_auc_A": 0.10288967505770842,
+      "pr_auc_B": 0.1304194177700406
+    },
+    {
+      "periode": "Depuis la levée d'avril 2025",
+      "jours": 359,
+      "jours_positifs": 56,
+      "pr_auc_A": 0.16385649636061445,
+      "pr_auc_B": 0.15978416328817513
+    }
+  ],
+  "by_year": [
+    {
+      "annee": 2017,
+      "jours": 246,
+      "jours_positifs": 0,
+      "pr_auc_A": null,
+      "pr_auc_B": null
+    },
+    {
+      "annee": 2018,
+      "jours": 243,
+      "jours_positifs": 76,
+      "pr_auc_A": 0.3559212079922565,
+      "pr_auc_B": 0.361733646080587
+    },
+    {
+      "annee": 2019,
+      "jours": 244,
+      "jours_positifs": 57,
+      "pr_auc_A": 0.15649602108667465,
+      "pr_auc_B": 0.15910601509937444
+    },
+    {
+      "annee": 2020,
+      "jours": 241,
+      "jours_positifs": 56,
+      "pr_auc_A": 0.3900837224188054,
+      "pr_auc_B": 0.46442975121501323
+    },
+    {
+      "annee": 2021,
+      "jours": 242,
+      "jours_positifs": 8,
+      "pr_auc_A": 0.024743047018643487,
+      "pr_auc_B": 0.025384475186706723
+    },
+    {
+      "annee": 2022,
+      "jours": 242,
+      "jours_positifs": 27,
+      "pr_auc_A": 0.11520442184938513,
+      "pr_auc_B": 0.1912078142543129
+    },
+    {
+      "annee": 2023,
+      "jours": 223,
+      "jours_positifs": 32,
+      "pr_auc_A": 0.19986956461674443,
+      "pr_auc_B": 0.4882523042263287
+    },
+    {
+      "annee": 2024,
+      "jours": 244,
+      "jours_positifs": 3,
+      "pr_auc_A": 0.009168359185434155,
+      "pr_auc_B": 0.008371997486830023
+    },
+    {
+      "annee": 2025,
+      "jours": 224,
+      "jours_positifs": 63,
+      "pr_auc_A": 0.2957488707048412,
+      "pr_auc_B": 0.2702916249836121
+    },
+    {
+      "annee": 2026,
+      "jours": 202,
+      "jours_positifs": 20,
+      "pr_auc_A": 0.13280823003375836,
+      "pr_auc_B": 0.14433584799724655
+    }
+  ],
+  "robustness_argt": {
+    "development": {
+      "A": {
+        "days": 948,
+        "positive_days": 61,
+        "base_rate": 0.06434599156118144,
+        "pr_auc": 0.05866878606945821,
+        "roc_auc": 0.4818415362152771,
+        "brier": 0.06359919332841299
+      },
+      "B": {
+        "days": 948,
+        "positive_days": 61,
+        "base_rate": 0.06434599156118144,
+        "pr_auc": 0.060149686630627405,
+        "roc_auc": 0.5033359824052341,
+        "brier": 0.06382726848991449
+      }
+    },
+    "final": {
+      "A": {
+        "days": 670,
+        "positive_days": 31,
+        "base_rate": 0.04626865671641791,
+        "pr_auc": 0.03028177662554275,
+        "roc_auc": 0.26371851178757133,
+        "brier": 0.04716487031615283
+      },
+      "B": {
+        "days": 670,
+        "positive_days": 31,
+        "base_rate": 0.04626865671641791,
+        "pr_auc": 0.035832594363286716,
+        "roc_auc": 0.38603665000757226,
+        "brier": 0.04516595619061452
+      }
+    }
+  },
+  "warnings": [],
+  "latest": {
+    "date": "2026-11-27",
+    "probability": 0.2772973018018677,
+    "threshold": 0.07732834859470367,
+    "alert": true,
+    "base_rate": 0.12705809257533396,
+    "drivers": [
+      {
+        "group": "Marché local",
+        "effect": 0.13056031888453137
+      },
+      {
+        "group": "Contexte mondial",
+        "effect": 0.05685439491726807
+      }
+    ],
+    "missing_features": []
+  }
+}

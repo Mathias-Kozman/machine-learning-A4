@@ -2,27 +2,43 @@
 
 > Can capital flight out of the Argentine peso warn of a stock market crash within the next month?
 
-**Project status:** in development. This README describes the objective and planned design; no performance results are reported yet.
+**Project status:** working prototype for Python 3.9.6. An end-to-end run on live downloads still needs to be validated, and **no performance results are reported yet**.
+
+French setup guide: [GUIDE_FR.md](GUIDE_FR.md).
 
 ## Table of Contents
 
+- [Quick Start](#quick-start)
 - [Overview](#overview)
 - [Economic Rationale](#economic-rationale)
 - [Signals](#signals)
 - [How It Works](#how-it-works)
-- [Evaluation Principles](#evaluation-principles)
+- [Evaluation](#evaluation)
 - [Data Sources](#data-sources)
+- [Project Structure](#project-structure)
 - [Roadmap](#roadmap)
 - [Limitations](#limitations)
 - [Disclaimer](#disclaimer)
 
+## Quick Start
+
+Requires **Python 3.9.6** (tested version) and an Internet connection.
+
+1. Open the `merval-alert` folder in VS Code (with Microsoft's Python extension).
+2. Recommended: **Python: Create Environment** > Venv > Python 3.9.6.
+3. Open `main.py` and click **Run**.
+
+`main.py` installs missing libraries, downloads the data, trains the models and opens the web app. From a terminal, `python main.py` does the same.
+
+**No dataset is shipped with the project.** Data are downloaded on every run, or with the app's refresh button. If a source fails, its previous download is reused and flagged in the app.
+
 ## Overview
 
-This project aims to build an early-warning system for crashes in the Argentine stock market (Merval index, measured in US dollars).
+This project is an early-warning system for crashes in the Argentine stock market (Merval index, measured in US dollars).
 
-Each trading day, the model will read currency, banking, commodity, public-interest and global market indicators, then estimate the **probability of a crash within the next 20 trading days**. For example: *"Crash risk in the next 20 days: 70%"* (illustrative output).
+On each update, the model reads currency, banking, commodity, public-interest and global market indicators, then estimates the **probability of a crash within the next 20 trading days**. For example: *"Crash risk in the next 20 days: 70%"* (illustrative output).
 
-The warnings will then be compared with the crashes that actually occurred. Results will be presented in a Python web application.
+A **crash** means the USD Merval falls at least 15% below its level on the prediction date at some point in the following 20 sessions. Warnings are compared with past crashes in a Streamlit web application.
 
 ## Economic Rationale
 
@@ -62,7 +78,9 @@ Some Argentine companies trade both in Buenos Aires (in pesos) and in New York (
 CCL = (local share price in ARS × local shares per ADR) / ADR price in USD
 ```
 
-Galicia (`GGAL.BA` / `GGAL`) provides the first estimate and YPF (`YPFD.BA` / `YPF`) a cross-check. ADR ratios and their history must be verified before use.
+Galicia (`GGAL.BA` / `GGAL`, 10 shares per ADR) is the reference and YPF (`YPFD.BA` / `YPF`) the cross-check. Since YPF's 10-for-1 split of August 2026, one YPF ADS represents [10 shares instead of 1](https://www.riotimesonline.com/ypf-executes-10-for-1-stock-split-as-ceo-marin-aims-for-global-top-20/). Historical prices may or may not be split-adjusted by the data provider, so the YPF series is rescaled by the nearest power of ten against Galicia, using past and current quotes only. The cross-check therefore tests day-to-day agreement, not the order of magnitude.
+
+When both rates agree within 10%, their geometric mean is used; otherwise the one closest to the previous value is kept.
 
 The CCL rate is also used to convert the Merval into US dollars:
 
@@ -81,23 +99,21 @@ flowchart LR
     E --> F[Python web application]
 ```
 
-## Evaluation Principles
+## Evaluation
 
-The following principles are intended to keep the evaluation credible:
-
-- **Define the target first:** fix what counts as a "crash" (drawdown threshold over 20 trading days) before reviewing model results.
-- **No look-ahead bias:** each prediction uses only information available on that date, including publication delays. This also applies to the scaling of Google Trends data.
-- **Time-based validation:** use walk-forward testing, with a gap of at least 20 trading days between training and test periods.
-- **Meaningful benchmarks:** compare models with and without currency stress signals, alongside simple baselines.
-- **Decision-oriented metrics:** report precision-recall performance, probability calibration, crashes detected, false alarms and warning lead time.
-- **Circularity check:** the CCL rate affects both the features and the USD-denominated target. Test robustness with an alternative market measure.
-- **Same-day moves are not forecasts:** a warning counts only if it was active before the crash began.
+- **No look-ahead:** signals are dated by availability. Assumed lags: 1 business day (FX), 3 business days (BCRA), 7 days (rainfall), 8 days after the week start (Google Trends).
+- **Walk-forward validation:** one test fold per year, with 20 sessions purged before each fold.
+- **Final holdout:** from 2024 onward. Model and alert threshold are selected on earlier data only.
+- **Models:** logistic regression, random forest and gradient boosting, with historical-frequency and volatility-only baselines. Probabilities are calibrated on past out-of-sample predictions when enough history exists.
+- **Core experiment:** A (local market + global context) vs. B (A + CCL, FX gaps, central bank, search interest) vs. C (B + soybeans and rainfall). The B minus A difference in PR-AUC is reported with a 90% block-bootstrap interval.
+- **Event metrics:** crashes detected, false alarms per year and warning lead time. An alert that starts after the fall begins does not count.
+- **Robustness:** A vs. B is repeated on the USD-listed ARGT ETF, whose target does not depend on the CCL.
 
 ## Data Sources
 
 | Data | Purpose | Source |
 | --- | --- | --- |
-| Merval index (`^MERV`) | Target, converted to USD | [Yahoo Finance](https://finance.yahoo.com/quote/%5EMERV/) |
+| Merval index (S&P Merval, then MSCI Merval) | Target, converted to USD | [Rava history](https://www.rava.com/cotizaciones/historico/merval/) |
 | Galicia (`GGAL.BA`, `GGAL`) | Implied CCL rate | [Buenos Aires](https://finance.yahoo.com/quote/GGAL.BA/) · [New York](https://finance.yahoo.com/quote/GGAL/) |
 | YPF (`YPFD.BA`, `YPF`) | CCL cross-check | [Buenos Aires](https://finance.yahoo.com/quote/YPFD.BA/) · [New York](https://finance.yahoo.com/quote/YPF/) |
 | Blue and official dollar | Parallel market gap | [Bluelytics API docs](https://bluelytics.com.ar/#!/api) · [Latest quotes](https://api.bluelytics.com.ar/v2/latest) |
@@ -109,24 +125,38 @@ The following principles are intended to keep the evaluation credible:
 | Search interest | Public concern indicator | [Google Trends (Argentina)](https://trends.google.com/trends/explore?geo=AR) |
 | VIX, US 10-year yield, EM ETF (`^VIX`, `^TNX`, `EEM`) | Global risk context | [VIX](https://finance.yahoo.com/quote/%5EVIX/) · [US 10-year](https://finance.yahoo.com/quote/%5ETNX/) · [EEM](https://finance.yahoo.com/quote/EEM/) |
 
-**Python access:** [`yfinance`](https://github.com/ranaroussi/yfinance) is planned for Yahoo Finance data. [`pytrends`](https://github.com/GeneralMills/pytrends) can be tried for Google Trends, but it has been archived since April 2025. Save extracted data locally and keep manual CSV export as a fallback.
+The pipeline also downloads the `ARGT` ETF for the robustness check. If Bluelytics is unavailable, it tries [ArgentinaDatos](https://api.argentinadatos.com/v1/cotizaciones/dolares/blue). Central bank data come from the v4.0 API: series 1 (international reserves) and series 108 (private non-financial sector deposits, in USD millions). The TXT file is listed for reference only.
+
+**Merval source:** MSCI took over the index on 19 October 2026 with a new base of 100,000 points, and on 27 November 2026 Yahoo Finance returned a single quote for `^MERV`. The series is therefore read from Rava's monthly pages, from 2013 onward. Pages on the old scale are chained with the factor 28.489452 (2,848,945.20 old points = 100,000), which keeps daily returns unchanged apart from rounding. This reader depends on the page layout.
+
+**Python access:** [`yfinance`](https://github.com/ranaroussi/yfinance) is used for Yahoo Finance and [`pytrends`](https://github.com/GeneralMills/pytrends) for Google Trends. `pytrends` has been archived since April 2025 and Google often limits automated requests; the model runs without these signals if they cannot be downloaded.
+
+## Project Structure
+
+```text
+main.py         entry point: run this file
+merval_alert/   config, data collection, features, models, pipeline
+app/            Streamlit application
+```
 
 ## Roadmap
 
-- [ ] Define the crash target and success criteria
-- [ ] Build the data collection and cleaning pipeline
-- [ ] Compute the implied CCL rate and the USD-denominated Merval
-- [ ] Engineer features and explore past crash episodes
-- [ ] Train and evaluate baseline and machine learning models
-- [ ] Build the Python web application
-- [ ] Document results, limitations and setup instructions
+- [x] Define the crash target
+- [x] Build the data pipeline, CCL computation and features
+- [x] Train and evaluate baseline and machine learning models
+- [x] Build the Python web application
+- [ ] Validate live data collection (including the Rava Merval history) and the selected BCRA series
+- [ ] Analyse and document real-data results
+- [ ] Confirm publication lags
+- [ ] Validate the product offer with potential customers
 
 ## Limitations
 
 - Major crashes are rare, which limits the statistical strength of any conclusion.
 - Exchange rate regimes have changed over time, so past relationships may not hold.
 - Some crashes are triggered by sudden events that leave little or no prior signal.
-- Public data sources may be delayed, revised or become unavailable.
+- Public data sources may be delayed, revised or become unavailable. Revised series are used as published today.
+- Publication lags are assumptions.
 
 ## Disclaimer
 

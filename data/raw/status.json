@@ -1,0 +1,110 @@
+{
+  "collected_at": "2026-11-28T15:26:03",
+  "sources": {
+    "merval": {
+      "state": "ok",
+      "note": "Rava Bursátil (pages mensuelles), échelle de la base MSCI ; raccord(s) d'échelle au 2026-10-01",
+      "rows": 3359,
+      "first_date": "2013-01-02",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_ggal_ba": {
+      "state": "ok",
+      "note": "GGAL.BA",
+      "rows": 4126,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_ggal": {
+      "state": "ok",
+      "note": "GGAL",
+      "rows": 4252,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_ypf_ba": {
+      "state": "ok",
+      "note": "YPFD.BA",
+      "rows": 4126,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_ypf": {
+      "state": "ok",
+      "note": "YPF",
+      "rows": 4252,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_soy": {
+      "state": "ok",
+      "note": "ZS=F",
+      "rows": 4251,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_vix": {
+      "state": "ok",
+      "note": "^VIX",
+      "rows": 4255,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_tnx": {
+      "state": "ok",
+      "note": "^TNX",
+      "rows": 4250,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_eem": {
+      "state": "ok",
+      "note": "EEM",
+      "rows": 4252,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-27"
+    },
+    "yahoo_argt": {
+      "state": "ok",
+      "note": "ARGT",
+      "rows": 3959,
+      "first_date": "2011-03-03",
+      "last_date": "2026-11-27"
+    },
+    "fx": {
+      "state": "ok",
+      "note": "dollar blue et officiel",
+      "rows": 4688,
+      "first_date": "2011-01-03",
+      "last_date": "2026-11-27"
+    },
+    "bcra": {
+      "state": "ok",
+      "note": "dépôts = série 108 « Depósitos del sector privado no financiero »",
+      "rows": 4111,
+      "first_date": "2010-01-04",
+      "last_date": "2026-11-25"
+    },
+    "rain": {
+      "state": "ok",
+      "note": "NASA POWER, moyenne de 4 points",
+      "rows": 9460,
+      "first_date": "2001-01-01",
+      "last_date": "2026-11-25"
+    },
+    "trends_comprar_dolares": {
+      "state": "ok",
+      "note": "pytrends, fenêtres raccordées",
+      "rows": 882,
+      "first_date": "2009-12-27",
+      "last_date": "2026-11-15"
+    },
+    "trends_corralito": {
+      "state": "ok",
+      "note": "pytrends, fenêtres raccordées",
+      "rows": 882,
+      "first_date": "2009-12-27",
+      "last_date": "2026-11-15"
+    }
+  }
+}
