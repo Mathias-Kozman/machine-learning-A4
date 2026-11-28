@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-11-28T16:01:54",
+  "collected_at": "2026-11-28T20:08:42",
   "sources": {
     "merval": {
       "state": "ok",
@@ -80,10 +80,10 @@
     },
     "bcra": {
       "state": "ok",
-      "note": "dépôts = série 108 « Depósitos del sector privado no financiero »",
-      "rows": 4111,
+      "note": "dépôts = série 108 « Depósitos del sector privado no financiero » ; officiel = série 5 (mayorista A 3500)",
+      "rows": 4113,
       "first_date": "2010-01-04",
-      "last_date": "2026-11-25"
+      "last_date": "2026-11-27"
     },
     "rain": {
       "state": "ok",
