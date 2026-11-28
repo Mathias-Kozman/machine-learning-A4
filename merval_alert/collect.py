@@ -155,6 +155,12 @@ def fetch_bcra() -> tuple[pd.DataFrame, str]:
     except Exception as error:
         notes.append(f"dépôts en dollars absents : {error}")
         failed = True
+    try:
+        columns["official"] = bcra_series(config.BCRA_OFFICIAL_ID)
+        notes.append(f"officiel = série {config.BCRA_OFFICIAL_ID} (mayorista A 3500)")
+    except Exception as error:
+        notes.append(f"dollar officiel BCRA absent : {error}")
+        failed = True
     if not columns:
         raise RuntimeError(" ; ".join(notes))
     frame = pd.DataFrame(columns).rename_axis("date").reset_index()

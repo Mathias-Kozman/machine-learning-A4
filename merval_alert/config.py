@@ -49,6 +49,11 @@ BCRA_RESERVES_ID = 1
 # Dépôts du secteur privé non financier en devises, en millions de USD (quotidien).
 # Libellé vérifié dans le catalogue de l'API le 27/11/2026.
 BCRA_USD_DEPOSITS_ID = 108
+# Dollar officiel précis (Bluelytics est arrondi au peso). Catalogue vérifié le 28/11/2026.
+BCRA_OFFICIAL_ID = 5   # Tipo de cambio mayorista de referencia (Com. A 3500)
+# Écrêtage des variations BCRA (en log) : limite l'effet des prêts FMI et de l'amnistie 2024
+BCRA_CLIP_5 = 0.10     # environ ±10 % sur 5 séances
+BCRA_CLIP_20 = 0.20    # environ ±20 % sur 20 séances
 
 RAIN_POINTS = {  # zone du soja (Pampa) : (latitude, longitude)
     "Pergamino": (-33.89, -60.57),

@@ -15,10 +15,11 @@ FEATURE_GROUPS = {
     "Marché local": ["mkt_ret_5", "mkt_ret_20", "mkt_vol_20", "mkt_vol_ratio", "mkt_drawdown_120"],
     "Contexte mondial": ["vix_level", "vix_chg_5", "tnx_chg_20", "eem_ret_20"],
     "Taux CCL": ["ccl_ret_5", "ccl_ret_20", "ccl_vol_20", "ccl_disagreement"],
-    "Écarts de change": ["gap_blue", "gap_blue_chg_20", "gap_ccl", "gap_ccl_chg_20"],
+    # gap_blue retiré : Bluelytics arrondit le blue au peso
+    "Écarts de change": ["gap_ccl", "gap_ccl_chg_20"],
     "Banque centrale": ["res_chg_5", "res_chg_20", "dep_chg_5", "dep_chg_20"],
-    "Panique publique": ["trend_comprar_dolares_level", "trend_comprar_dolares_chg",
-                         "trend_corralito_level", "trend_corralito_chg"],
+    # « comprar dólares » retiré : vaut 0 la plupart du temps avant 2019
+    "Panique publique": ["trend_corralito_level", "trend_corralito_chg"],
     "Soja et pluie": ["soy_ret_20", "soy_ret_60", "rain_anom_30", "rain_anom_90"],
 }
 _A = ["Marché local", "Contexte mondial"]
@@ -181,7 +182,11 @@ def build_dataset(raw: dict) -> pd.DataFrame:
         add(argt.to_frame("argt_price"), 7)
 
     # Dollar blue / officiel
-    official, blue = series_of(raw, "fx", "official"), series_of(raw, "fx", "blue")
+    # Officiel : série BCRA précise ; Bluelytics (arrondi au peso) seulement en secours
+    official = series_of(raw, "bcra", "official")
+    if official is None:
+        official = series_of(raw, "fx", "official")
+    blue = series_of(raw, "fx", "blue")
     if official is not None:
         shift = pd.offsets.BDay(config.LAG_FX_BDAYS)
         fx = pd.DataFrame({"official": official})
@@ -206,6 +211,8 @@ def build_dataset(raw: dict) -> pd.DataFrame:
         frame = pd.DataFrame({f"{prefix}_chg_5": np.log(series).diff(5),
                               f"{prefix}_chg_20": np.log(series).diff(20),
                               f"{prefix}_level": series})
+        frame[f"{prefix}_chg_5"] = frame[f"{prefix}_chg_5"].clip(-config.BCRA_CLIP_5, config.BCRA_CLIP_5)
+        frame[f"{prefix}_chg_20"] = frame[f"{prefix}_chg_20"].clip(-config.BCRA_CLIP_20, config.BCRA_CLIP_20)
         frame.index = frame.index + pd.offsets.BDay(config.LAG_BCRA_BDAYS)
         add(frame, 12)
 
